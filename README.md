@@ -1,10 +1,10 @@
 # MInferSpace
 
-用于管理 SGLang 与 SGLang Omni 模型适配和优化的工作区。
+用于管理 SGLang 与 SGLang Omni 模型推理优化的工作区。
 
 - 跨目录的任务生命周期、层间联结与收尾检查见 [WORKFLOW.md](WORKFLOW.md)。
 - 通用工作区约束与代理底线见 [AGENTS.md](AGENTS.md)。
-- 场景方法论：模型适配与能力扩展使用 [sg-model-adaptation](.agents/skills/sg-model-adaptation/SKILL.md)，已有推理路径性能改进使用 [sg-model-optimization](.agents/skills/sg-model-optimization/SKILL.md)。
+- 可选外部 Skill 扩展层见 [.agents/skills/](.agents/skills/README.md)。
 - 项目条件与待结案任务索引：当前项目入口见 [PROJECT.md](PROJECT.md)，待结案任务索引见 [PLAN.md](PLAN.md)。
 
 | 目录 | 职责 |

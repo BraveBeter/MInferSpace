@@ -11,7 +11,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 
-TASK_DIR = re.compile(r"((?:ADP|OPT)-[0-9]{4})-[a-z0-9]+(?:-[a-z0-9]+)*")
+TASK_DIR = re.compile(r"(OPT-[0-9]{4})-[a-z0-9]+(?:-[a-z0-9]+)*")
 STATES = {"planned", "in-progress", "blocked", "done", "cancelled"}
 CLOSED_STATES = {"done", "cancelled"}
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
@@ -157,7 +157,7 @@ def load_tasks(root, documents, report):
             continue
         folder = TASK_DIR.fullmatch(parts[1]) if len(parts) == 3 else None
         if not folder:
-            report(path, None, "task directory must use ADP-0001-short-name or OPT-0001-short-name")
+            report(path, None, "task directory must use OPT-0001-short-name")
             continue
         number = folder[1]
         if number in seen:
