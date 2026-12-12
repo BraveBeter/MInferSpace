@@ -1,6 +1,6 @@
 # MInferSpace
 
-用于管理 SGLang 与 SGLang Omni 模型推理优化的工作区。
+用于管理模型推理性能优化与验证的工作区。新会话接手时，先读 [PROJECT.md](PROJECT.md)（当前基线与项目条件）与 [PLAN.md](PLAN.md)（在途任务状态与接续点）即可掌握现状。
 
 - RSI 优化工作流、前置门禁与阶段交接见 [WORKFLOW.md](WORKFLOW.md)。
 - 三层可拆卸装配入口与代理通用底线见 [AGENTS.md](AGENTS.md)。
@@ -24,9 +24,9 @@
 
 | 产物类型 | 唯一归属位置 | 维护约束 |
 | --- | --- | --- |
-| 项目条件与基线入口 | [PROJECT.md](PROJECT.md) | 仅登记已就绪的仓库、模型、数据、环境、命令与验收入口 |
+| 项目条件、当前基线与晋升历史 | [PROJECT.md](PROJECT.md) | 登记固定项目条件、当前最优基线与基线晋升历史 |
 | 裁决标准与晋升阈值 | [JUDGE.md](JUDGE.md) | 定义 `promote` / `hold` / `drop` 门禁与裁决必填依据 |
-| 待结案任务索引 | [PLAN.md](PLAN.md) | 仅保留未结案 `OPT` 任务行，`done` / `cancelled` 后移出 |
+| 待结案任务索引 | [PLAN.md](PLAN.md) | 仅保留未结案 `OPT` 任务行、状态与接续说明，`done` / `cancelled` 后移出 |
 | 单次任务正文与结论 | [tasks/](tasks/README.md) | 按 `tasks/OPT-0001-<名称>/task.md` 建档并长期保留 |
 | 源码仓库与工作副本 | [worktrees/](worktrees/README.md) | 主克隆与 `git worktree` 副本及本地登记表 |
 | 环境定义、快照与本地环境 | [envs/](envs/README.md) | 分别落盘 `specs/`、`snapshots/`、`runtime/` 并登记 |
