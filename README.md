@@ -2,8 +2,8 @@
 
 用于管理 SGLang 与 SGLang Omni 模型推理优化的工作区。
 
-- 跨目录的任务生命周期、层间联结与收尾检查见 [WORKFLOW.md](WORKFLOW.md)。
-- 通用工作区约束与代理底线见 [AGENTS.md](AGENTS.md)。
+- RSI 优化工作流、前置门禁与阶段交接见 [WORKFLOW.md](WORKFLOW.md)。
+- 三层可拆卸装配入口与代理通用底线见 [AGENTS.md](AGENTS.md)。
 - 可选外部 Skill 扩展层位于 `.agents/skills/`。
 - 项目条件、裁决标准与待结案索引：项目入口见 [PROJECT.md](PROJECT.md)，裁决标准见 [JUDGE.md](JUDGE.md)，待结案任务索引见 [PLAN.md](PLAN.md)。
 
