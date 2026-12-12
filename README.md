@@ -1,14 +1,15 @@
 # MInferSpace
 
-用于管理 SGLang 与 SGLang Omni 模型适配和优化的工作区。填写 [PROJECT.md](PROJECT.md) 后，描述当前任务即可从对应的仓库级 Skill 开始。
+用于管理 SGLang 与 SGLang Omni 模型适配和优化的工作区。
 
-- 让目标仓库支持模型或扩展接口能力，使用 [sg-model-adaptation](.agents/skills/sg-model-adaptation/SKILL.md)。
-- 改进已经可用的推理路径，使用 [sg-model-optimization](.agents/skills/sg-model-optimization/SKILL.md)。
-
-[AGENTS.md](AGENTS.md) 维护通用约定。[PLAN.md](PLAN.md) 索引待结案任务，长期记录保存在 [tasks/](tasks/README.md)。
+- 跨目录的任务生命周期、层间联结与收尾检查见 [WORKFLOW.md](WORKFLOW.md)。
+- 通用工作区约束与代理底线见 [AGENTS.md](AGENTS.md)。
+- 场景方法论：模型适配与能力扩展使用 [sg-model-adaptation](.agents/skills/sg-model-adaptation/SKILL.md)，已有推理路径性能改进使用 [sg-model-optimization](.agents/skills/sg-model-optimization/SKILL.md)。
+- 项目条件与待结案任务索引：当前项目入口见 [PROJECT.md](PROJECT.md)，待结案任务索引见 [PLAN.md](PLAN.md)。
 
 | 目录 | 职责 |
 | --- | --- |
+| [tasks/](tasks/README.md) | 任务正文与历史记录保存 |
 | [worktrees/](worktrees/README.md) | 源码 checkout、基线和任务工作副本 |
 | [envs/](envs/README.md) · [checkpoints/](checkpoints/README.md) · [datasets/](datasets/README.md) · [configs/](configs/README.md) | 环境定义与快照、固定版本权重与数据、可复用配置 |
 | [profile-results/](profile-results/README.md) · [benchmark-results/](benchmark-results/README.md) | 性能定位、验证和比较证据 |
