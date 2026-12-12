@@ -14,7 +14,7 @@
 | [tasks/](tasks/README.md) | 任务正文与历史记录保存 |
 | [worktrees/](worktrees/README.md) | 源码 checkout、基线和任务工作副本 |
 | [envs/](envs/README.md) · [checkpoints/](checkpoints/README.md) · [datasets/](datasets/README.md) · [configs/](configs/README.md) | 环境定义与快照、固定版本权重与数据、可复用配置 |
-| [benchmark-client/](benchmark-client/README.md) | 独立评测客户端、压测驱动与评分逻辑 |
+| `benchmark-client/` | 独立评测客户端、压测驱动与评分逻辑 |
 | [profile-results/](profile-results/README.md) · [benchmark-results/](benchmark-results/README.md) | 性能定位、验证和比较证据 |
 | [scripts/](scripts/README.md) · [tmp/](tmp/README.md) | 工作区检查及辅助脚本、可丢弃中间文件 |
 
@@ -33,7 +33,7 @@
 | 模型权重与转换产物 | [checkpoints/](checkpoints/README.md) | 按 `<模型名>/<revision>/` 固定版本存放并登记 |
 | 评测数据集与预处理版本 | [datasets/](datasets/README.md) | 按 `<数据集>/<revision>/` 存放并保留准备记录 |
 | 可复用运行配置 | [configs/](configs/README.md) | 按 `server/`、`benchmark/`、`profile/` 分类并登记 |
-| 独立评测客户端与评分脚本 | [benchmark-client/](benchmark-client/README.md) | 与被测源码解耦的评测驱动、评分口径与版本登记 |
+| 独立评测客户端与评分脚本 | `benchmark-client/` | 与被测源码解耦的独立评测项目，遵循其自身项目的 `README.md` 与版本约束 |
 | 瓶颈剖析证据与分析 | [profile-results/](profile-results/README.md) | 每次采集独立目录，保留 `execution/`、`traces/` 与 `analysis.md` |
 | 对照评测证据与比较报告 | [benchmark-results/](benchmark-results/README.md) | 按 `<任务编号>/<UTC时间>-<场景>-<角色>/` 留存原生结果与分析 |
 | 工作区检查与运维脚本 | [scripts/](scripts/README.md) | 工作区结构校验脚本及单元测试 |

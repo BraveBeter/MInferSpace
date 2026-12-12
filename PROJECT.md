@@ -9,7 +9,7 @@
 | 评测数据 | 固定版本评测集、输入选样规则及本地位置 |
 | 参考 | 对应源码版本的开发者文档、相近实现或基线分析参考 |
 | 环境与配置 | 服务、profile、benchmark 与评分所用环境与配置的入口 |
-| 评测客户端与命令 | 指向 [benchmark-client/](benchmark-client/README.md) 的评测入口，以及启动、smoke、回归、profile、benchmark 与评分命令（标明工作目录） |
+| 评测客户端与命令 | 指向 `benchmark-client/` 中的独立评测项目入口，以及启动、smoke、回归、profile、benchmark 与评分命令（标明工作目录） |
 | 裁决与验收 | 指向 [JUDGE.md](JUDGE.md)，补充适用的正确性/质量门禁与性能验收条件 |
 
 ## 项目附加要求
