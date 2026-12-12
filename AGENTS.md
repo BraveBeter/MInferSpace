@@ -1,10 +1,15 @@
-# SG 工作区约定
+# MInferSpace 代理约定
 
-本工作区管理 SGLang 和 SGLang Omni 的模型性能优化及验证证据。项目的源码、模型和验证入口见 [PROJECT.md](PROJECT.md)。
+本工作区用于 SGLang 与 SGLang Omni 的模型推理性能优化。工作区的三层规范相互解耦，可按需独立挂载或拆卸用于对比实验。
 
-- 跨目录的任务生命周期、层间联结和共享收尾检查遵循 [WORKFLOW.md](WORKFLOW.md)。
-- 按需挂载的外部优化或剖析 Skill 位于 `.agents/skills/`。
-- 修改目标源码前阅读该 checkout 的 `AGENTS.md`、`README.md` 和适用的开发文档。源码保留独立 Git 历史。
-- 各目录的 `README.md` 只维护本目录自身的存放、命名和登记约定，目录总览见 [仓库 README](README.md)；待结案任务索引维护在 [PLAN.md](PLAN.md)。
-- 文档区分事实、假设、计划和结论。使用相对链接，移动文件时同步引用。凭据留在外部环境，报告中只记录所用变量名。
-- 交付前运行 [工作区检查](scripts/README.md#工作区检查)，报告实际改动、验证结果和仍待完成的事项。
+## 可拆卸三层装配
+
+- **工作区声明层**：目录结构、产物落盘路由与项目/裁决/索引规范见 [README.md](README.md)、[PROJECT.md](PROJECT.md)、[JUDGE.md](JUDGE.md)、[PLAN.md](PLAN.md) 及各子目录 `README.md`。
+- **优化工作流层**：RSI 四节点状态机、前置门禁与阶段交接遵循 [WORKFLOW.md](WORKFLOW.md)。
+- **外部 Skill 层**：按需挂载的社区或领域剖析/优化 Skill 位于 `.agents/skills/`（增删不影响上述两层）。
+
+## 通用底线
+
+- 修改目标源码前先阅读该 checkout 的 `AGENTS.md`、`README.md` 和适用开发文档；目标源码保留独立 Git 历史。
+- 文档区分事实、假设、计划与结论；使用相对链接，移动文件时同步更新引用；凭据留在外部环境，文档中只记录变量名。
+- 交付前运行 [工作区检查](scripts/README.md#工作区检查)，如实报告实际改动、验证结果与仍待完成的事项。
