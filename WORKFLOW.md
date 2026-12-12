@@ -1,13 +1,13 @@
 # 工作区工作流
 
-本文档定义 MInferSpace 中跨目录的任务生命周期、各层联结契约和共享收尾检查。各目录自身的存放、命名、格式和本地维护规则由对应目录下的 `README.md` 维护；可选的外部领域 Skill 扩展位于 [.agents/skills/](.agents/skills/README.md)。
+本文档定义 MInferSpace 中跨目录的任务生命周期、各层联结契约和共享收尾检查。各目录自身的存放、命名、格式和本地维护规则由对应目录下的 `README.md` 维护；可选的外部领域 Skill 扩展位于 `.agents/skills/`。
 
 ## 任务生命周期
 
 1. **入口与建档**
    - 核对或补齐 [PROJECT.md](PROJECT.md) 中的项目条件，确定目标仓库、起点提交、模型版本、环境与验收标准。
    - 按 [tasks/README.md](tasks/README.md) 创建任务正文，并在 [PLAN.md](PLAN.md) 登记未结案任务行。
-   - 若当前挂载了外部剖析或优化 Skill（见 [.agents/skills/](.agents/skills/README.md)），可按需参考其工程方法论推进细节。
+   - 若当前挂载了外部剖析或优化 Skill（见 `.agents/skills/`），可按需参考其工程方法论推进细节。
 2. **源码、环境与资产准备**
    - 源码通过 [worktrees/README.md](worktrees/README.md) 维护独立工作副本（或在 [PROJECT.md](PROJECT.md) 登记已有 checkout）。候选副本从任务记录的完整起点提交创建；开始前核对远端、实际提交与工作树状态。
    - 环境由 [envs/README.md](envs/README.md) 准备与隔离；环境变更后生成新快照；基线与候选存在依赖冲突或 editable 安装相互影响时使用独立环境。

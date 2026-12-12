@@ -4,7 +4,7 @@
 
 - 跨目录的任务生命周期、层间联结与收尾检查见 [WORKFLOW.md](WORKFLOW.md)。
 - 通用工作区约束与代理底线见 [AGENTS.md](AGENTS.md)。
-- 可选外部 Skill 扩展层见 [.agents/skills/](.agents/skills/README.md)。
+- 可选外部 Skill 扩展层位于 `.agents/skills/`。
 - 项目条件与待结案任务索引：当前项目入口见 [PROJECT.md](PROJECT.md)，待结案任务索引见 [PLAN.md](PLAN.md)。
 
 | 目录 | 职责 |
