@@ -8,4 +8,4 @@
 - 已有对照可以跨任务引用原报告。保留失败、中断和未评分的运行记录。大产物可放在外部归档，仓库保存可定位、核验和恢复的清单。
 - 将关键运行和比较报告链接到 [任务正文](../tasks/README.md)。项目专用命令、指标和产物规则由 [PROJECT.md](../PROJECT.md) 引用。
 
-正式性能结论以可比的 benchmark 为依据。[Profile](../profile-results/README.md) 用于定位原因和核查假设。
+正式性能结论以可比的 benchmark 为依据。
