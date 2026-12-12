@@ -19,7 +19,7 @@ INLINE_CODE = re.compile(r"(`+)(?!`)(.*?)\1(?!`)")
 LINK_DESTINATION = r"(?:<([^>]+)>|([^\s()]+(?:\([^()\n]*\)[^\s()]*)*))"
 INLINE_LINK = re.compile(r"(?<!\\)\]\(\s*" + LINK_DESTINATION + r"(?=\s|\))")
 REFERENCE_LINK = re.compile(r"^ {0,3}\[[^\]]+\]:\s*" + LINK_DESTINATION)
-PLAN_HEADER = ("任务编号", "任务文档")
+PLAN_HEADER = ("任务编号", "任务文档", "状态", "进展与接续说明")
 MAX_SIZE = 10 * 1024 * 1024
 CREDENTIALS = {
     "private key": re.compile(rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
@@ -181,7 +181,7 @@ def load_tasks(root, documents, report):
 def check_plan(root, tasks, report):
     plan = root / "PLAN.md"
     seen = set()
-    for line, (number, cell) in table_rows(plan, PLAN_HEADER, report):
+    for line, (number, cell, state, _progress) in table_rows(plan, PLAN_HEADER, report):
         task = tasks.get(number)
         if task is None:
             report(plan, line, f"unknown task ID {number}")
@@ -191,6 +191,8 @@ def check_plan(root, tasks, report):
         seen.add(number)
         if task.state in CLOSED_STATES:
             report(plan, line, f"closed task {number} must be removed from PLAN.md")
+        elif state != task.state:
+            report(plan, line, f"plan state for {number} must match task state {task.state}")
         try:
             (target,) = (local_link(root, plan, url)[0] for url in links(cell))
         except (OSError, ValueError, RuntimeError):

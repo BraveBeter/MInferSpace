@@ -97,13 +97,19 @@ class TaskIndexTests(unittest.TestCase):
         return task
 
     def write_plan(self, *rows):
-        plan = "| 任务编号 | 任务文档 |\n| --- | --- |\n"
-        for number, path in rows:
-            plan += f"| {number} | [Task]({path.as_posix()}) |\n"
+        plan = "| 任务编号 | 任务文档 | 状态 | 进展与接续说明 |\n| --- | --- | --- | --- |\n"
+        for row in rows:
+            number, path = row[0], row[1]
+            state = row[2] if len(row) > 2 else ("in-progress" if path == self.first_task else "blocked")
+            progress = row[3] if len(row) > 3 else "等待下一步"
+            plan += f"| {number} | [Task]({path.as_posix()}) | `{state}` | {progress} |\n"
         (self.root / "PLAN.md").write_text(plan, encoding="utf-8")
 
     def write_active_plan(self):
-        self.write_plan(("OPT-0001", self.first_task), ("OPT-0002", self.second_task))
+        self.write_plan(
+            ("OPT-0001", self.first_task, "in-progress", "02 实现中"),
+            ("OPT-0002", self.second_task, "blocked", "停在 01，缺少数据"),
+        )
 
     def test_opt_tasks_and_valid_evidence_pass(self):
         report = self.root / "benchmark-results" / "report.md"
@@ -155,6 +161,14 @@ class TaskIndexTests(unittest.TestCase):
         self.write_active_plan()
         problems = "\n".join(CHECKER.check_workspace(self.root))
         self.assertIn("task directory must use OPT-0001-short-name", problems)
+
+    def test_mismatched_plan_state_is_reported(self):
+        self.write_plan(
+            ("OPT-0001", self.first_task, "planned", "误填为 planned"),
+            ("OPT-0002", self.second_task, "blocked", "等待数据"),
+        )
+        problems = "\n".join(CHECKER.check_workspace(self.root))
+        self.assertIn("plan state for OPT-0001 must match task state in-progress", problems)
 
 
 if __name__ == "__main__":
