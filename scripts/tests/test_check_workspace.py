@@ -1,4 +1,4 @@
-"""Regression checks for workspace links, file scanning, and task indexes."""
+"""Regression checks for workspace links, file scanning, and task records."""
 
 import importlib.util
 from pathlib import Path
@@ -75,7 +75,7 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(problems, [(path, None, "file exceeds 10 MiB")])
 
 
-class TaskIndexTests(unittest.TestCase):
+class TaskRecordTests(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -96,79 +96,40 @@ class TaskIndexTests(unittest.TestCase):
         )
         return task
 
-    def write_plan(self, *rows):
-        plan = "| 任务编号 | 任务文档 | 状态 | 进展与接续说明 |\n| --- | --- | --- | --- |\n"
-        for row in rows:
-            number, path = row[0], row[1]
-            state = row[2] if len(row) > 2 else ("in-progress" if path == self.first_task else "blocked")
-            progress = row[3] if len(row) > 3 else "等待下一步"
-            plan += f"| {number} | [Task]({path.as_posix()}) | `{state}` | {progress} |\n"
-        (self.root / "PLAN.md").write_text(plan, encoding="utf-8")
-
-    def write_active_plan(self):
-        self.write_plan(
-            ("OPT-0001", self.first_task, "in-progress", "02 实现中"),
-            ("OPT-0002", self.second_task, "blocked", "停在 01，缺少数据"),
-        )
-
     def test_opt_tasks_and_valid_evidence_pass(self):
         report = self.root / "benchmark-results" / "report.md"
         report.parent.mkdir()
         report.write_text("# Result\n", encoding="utf-8")
         self.write_task("OPT-0001", "reduce-latency", "in-progress",
                         "[Evidence](../../benchmark-results/report.md#result)\n")
-        self.write_active_plan()
         self.assertEqual(CHECKER.check_workspace(self.root), [])
 
-    def test_duplicate_task_id_and_plan_row_are_reported(self):
+    def test_duplicate_task_id_is_reported(self):
         self.write_task("OPT-0001", "other-latency", "planned")
-        self.write_plan(("OPT-0001", self.first_task), ("OPT-0001", self.first_task),
-                        ("OPT-0002", self.second_task))
         problems = "\n".join(CHECKER.check_workspace(self.root))
         self.assertIn("duplicate task ID OPT-0001", problems)
-        self.assertIn("duplicate plan row for OPT-0001", problems)
 
-    def test_missing_active_row_is_reported(self):
-        self.write_plan(("OPT-0001", self.first_task))
-        self.assertIn("PLAN.md: missing plan row for OPT-0002", CHECKER.check_workspace(self.root))
-
-    def test_closed_tasks_must_be_omitted(self):
-        self.write_task("OPT-0001", "reduce-latency", "done")
-        self.write_task("OPT-0002", "improve-throughput", "cancelled")
-        self.write_active_plan()
-        problems = "\n".join(CHECKER.check_workspace(self.root))
-        self.assertIn("closed task OPT-0001", problems)
-        self.assertIn("closed task OPT-0002", problems)
-        self.write_plan()
+    def test_all_valid_task_states_pass(self):
+        self.write_task("OPT-0003", "planned-task", "planned")
+        self.write_task("OPT-0004", "done-task", "done")
+        self.write_task("OPT-0005", "cancelled-task", "cancelled")
         self.assertEqual(CHECKER.check_workspace(self.root), [])
 
     def test_invalid_state_and_mismatched_id_are_reported(self):
         self.write_task("OPT-0001", "reduce-latency", "finished", declared_number="OPT-0012")
-        self.write_active_plan()
         problems = "\n".join(CHECKER.check_workspace(self.root))
         self.assertIn("任务编号 must match directory ID OPT-0001", problems)
         self.assertIn("状态 must be", problems)
 
-    def test_wrong_plan_target_and_broken_evidence_link_are_reported(self):
+    def test_broken_evidence_link_is_reported(self):
         self.write_task("OPT-0001", "reduce-latency", "in-progress", "[Evidence](missing.md)\n")
-        self.write_plan(("OPT-0001", self.second_task), ("OPT-0002", self.second_task))
         problems = "\n".join(CHECKER.check_workspace(self.root))
-        self.assertIn("plan link for OPT-0001 must target its task.md", problems)
         self.assertIn("missing relative Markdown link target", problems)
 
     def test_non_opt_task_prefix_is_rejected(self):
         self.write_task("ADP-0001", "support-model", "in-progress")
-        self.write_active_plan()
         problems = "\n".join(CHECKER.check_workspace(self.root))
         self.assertIn("task directory must use OPT-0001-short-name", problems)
-
-    def test_mismatched_plan_state_is_reported(self):
-        self.write_plan(
-            ("OPT-0001", self.first_task, "planned", "误填为 planned"),
-            ("OPT-0002", self.second_task, "blocked", "等待数据"),
-        )
-        problems = "\n".join(CHECKER.check_workspace(self.root))
-        self.assertIn("plan state for OPT-0001 must match task state in-progress", problems)
 
 
 if __name__ == "__main__":
