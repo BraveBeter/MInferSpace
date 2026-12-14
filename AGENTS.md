@@ -4,7 +4,7 @@
 
 ## 可拆卸三层装配
 
-- **工作区声明层**：目录结构、产物落盘路由与项目/裁决/索引规范见 [README.md](README.md)、[PROJECT.md](PROJECT.md)、[JUDGE.md](JUDGE.md)、[PLAN.md](PLAN.md) 及各子目录 `README.md`。
+- **工作区声明层**：目录结构、产物落盘路由与项目/裁决规范见 [README.md](README.md)、[PROJECT.md](PROJECT.md)、[JUDGE.md](JUDGE.md) 及各子目录 `README.md`。
 - **优化工作流层**：RSI 四节点状态机、前置门禁与阶段交接遵循 [WORKFLOW.md](WORKFLOW.md)。
 - **外部 Skill 层**：按需挂载的社区或领域剖析/优化 Skill 位于 `.agents/skills/`（增删不影响上述两层）。
 
