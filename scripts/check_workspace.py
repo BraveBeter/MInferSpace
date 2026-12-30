@@ -1,6 +1,5 @@
-"""Read-only checks for workspace links, task records, and repository files."""
+"""Read-only checks for workspace links, project metadata, task records, and repository files."""
 
-from dataclasses import dataclass
 from functools import lru_cache
 import io
 import os
@@ -13,25 +12,18 @@ from urllib.parse import unquote, urlsplit
 
 TASK_DIR = re.compile(r"(OPT-[0-9]{4})-[a-z0-9]+(?:-[a-z0-9]+)*")
 STATES = {"planned", "in-progress", "blocked", "done", "cancelled"}
-CLOSED_STATES = {"done", "cancelled"}
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 INLINE_CODE = re.compile(r"(`+)(?!`)(.*?)\1(?!`)")
 LINK_DESTINATION = r"(?:<([^>]+)>|([^\s()]+(?:\([^()\n]*\)[^\s()]*)*))"
 INLINE_LINK = re.compile(r"(?<!\\)\]\(\s*" + LINK_DESTINATION + r"(?=\s|\))")
 REFERENCE_LINK = re.compile(r"^ {0,3}\[[^\]]+\]:\s*" + LINK_DESTINATION)
-PLAN_HEADER = ("任务编号", "任务文档", "状态", "进展与接续说明")
+PLACEHOLDER_VALUES = {"", "待填写", "暂无", "-", "—"}
 MAX_SIZE = 10 * 1024 * 1024
 CREDENTIALS = {
     "private key": re.compile(rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
     "GitHub token": re.compile(rb"\b(?:gh[pousr]_[A-Za-z0-9]{36,255}|github_pat_[A-Za-z0-9_]{80,255})\b"),
     "Slack token": re.compile(rb"\bxox[baprs]-[0-9]+-[A-Za-z0-9-]{10,}\b"),
 }
-
-
-@dataclass(frozen=True)
-class Task:
-    path: Path
-    state: str
 
 
 def markdown_lines(text):
@@ -148,8 +140,7 @@ def table_rows(path, header, report):
         yield number, tuple(cell.strip("`") for cell in cells)
 
 
-def load_tasks(root, documents, report):
-    tasks = {}
+def check_tasks(root, documents, report):
     seen = set()
     for path in documents:
         parts = path.relative_to(root).parts
@@ -174,34 +165,46 @@ def load_tasks(root, documents, report):
         state = fields.get("状态", "")
         if state not in STATES:
             report(path, None, "状态 must be planned, in-progress, blocked, done, or cancelled")
-        tasks[number] = Task(path, state)
-    return tasks
 
 
-def check_plan(root, tasks, report):
-    plan = root / "PLAN.md"
-    seen = set()
-    for line, (number, cell, state, _progress) in table_rows(plan, PLAN_HEADER, report):
-        task = tasks.get(number)
-        if task is None:
-            report(plan, line, f"unknown task ID {number}")
+def check_project(root, documents, report):
+    project = root / "PROJECT.md"
+    if project not in documents:
+        return
+    try:
+        lines = iter(read_markdown(project))
+    except (OSError, UnicodeError):
+        report(project, None, "cannot read required UTF-8 Markdown")
+        return
+    header = ()
+    for number, line in lines:
+        cells = table_cells(line)
+        if len(cells) == 2 and cells[0] == "项目条件":
+            header = cells
+            break
+    else:
+        report(project, None, "missing 项目条件 table")
+        return
+    _, separator = next(lines, (number, ""))
+    rules = table_cells(separator)
+    if len(rules) != len(header) or not all(re.fullmatch(r":?-{3,}:?", rule) for rule in rules):
+        report(project, number, "invalid Markdown table separator")
+        return
+    conditions = {}
+    for line, line_text in lines:
+        cells = table_cells(line_text)
+        if not cells:
+            break
+        if len(cells) != 2:
+            report(project, line, "wrong number of Markdown table cells")
             continue
-        if number in seen:
-            report(plan, line, f"duplicate plan row for {number}")
-        seen.add(number)
-        if task.state in CLOSED_STATES:
-            report(plan, line, f"closed task {number} must be removed from PLAN.md")
-        elif state != task.state:
-            report(plan, line, f"plan state for {number} must match task state {task.state}")
-        try:
-            (target,) = (local_link(root, plan, url)[0] for url in links(cell))
-        except (OSError, ValueError, RuntimeError):
-            target = None
-        if target != task.path:
-            report(plan, line, f"plan link for {number} must target its task.md")
-    for number, task in tasks.items():
-        if task.state not in CLOSED_STATES and number not in seen:
-            report(plan, None, f"missing plan row for {number}")
+        key, value = (cell.strip("`").strip() for cell in cells)
+        if key in conditions:
+            report(project, line, f"duplicate project condition {key}")
+        conditions[key] = value
+    workload = conditions.get("目标负载与场景", "").strip("`").strip()
+    if workload in PLACEHOLDER_VALUES:
+        report(project, None, "PROJECT.md must declare non-empty 目标负载与场景")
 
 
 def scan_credentials(path, stream, report):
@@ -290,7 +293,8 @@ def check_workspace(root):
             except (OSError, UnicodeError):
                 report(path, None, "cannot read UTF-8 Markdown")
             documents.append(path)
-    check_plan(root, load_tasks(root, documents, report), report)
+    check_project(root, documents, report)
+    check_tasks(root, documents, report)
     return list(dict.fromkeys(problems))
 
 

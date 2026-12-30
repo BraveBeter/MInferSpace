@@ -21,6 +21,12 @@ __pycache__/
 *.ckpt
 *.onnx
 *.gguf
+*.parquet
+*.arrow
+*.wav
+*.flac
+*.mp3
+*.pcm
 
 # 下载的模型及数据压缩包
 /checkpoints/**/*.zip

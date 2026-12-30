@@ -1,11 +1,11 @@
 # MInferSpace
 
-用于管理模型推理性能优化与验证的工作区。新会话接手时，先读 [PROJECT.md](PROJECT.md)（当前基线与项目条件）与 [PLAN.md](PLAN.md)（在途任务状态与接续点）即可掌握现状。
+用于管理模型推理性能优化与验证的工作区。启动或接手时，先读 [PROJECT.md](PROJECT.md)（项目条件、目标负载与当前基线）并查看 [tasks/](tasks/README.md) 中的历史任务记录即可掌握现状。
 
-- RSI 优化工作流、前置门禁与阶段交接见 [WORKFLOW.md](WORKFLOW.md)。
+- 全自动 RSI 优化工作流与阶段推进见 [WORKFLOW.md](WORKFLOW.md)。
 - 三层可拆卸装配入口与代理通用底线见 [AGENTS.md](AGENTS.md)。
 - 可选外部 Skill 扩展层位于 `.agents/skills/`。
-- 项目条件、裁决标准与待结案索引：项目入口见 [PROJECT.md](PROJECT.md)，裁决标准见 [JUDGE.md](JUDGE.md)，待结案任务索引见 [PLAN.md](PLAN.md)。
+- 项目条件与裁决标准：项目入口见 [PROJECT.md](PROJECT.md)，两阶段评测与晋升裁决标准见 [JUDGE.md](JUDGE.md)。
 
 ## 目录职责
 
@@ -24,14 +24,13 @@
 
 | 产物类型 | 唯一归属位置 | 维护约束 |
 | --- | --- | --- |
-| 项目条件、当前基线与晋升历史 | [PROJECT.md](PROJECT.md) | 登记固定项目条件、当前最优基线与基线晋升历史 |
-| 裁决标准与晋升阈值 | [JUDGE.md](JUDGE.md) | 定义 `promote` / `hold` / `drop` 门禁与裁决必填依据 |
-| 待结案任务索引 | [PLAN.md](PLAN.md) | 仅保留未结案 `OPT` 任务行、状态与接续说明，`done` / `cancelled` 后移出 |
+| 项目条件、目标负载、当前基线与晋升历史 | [PROJECT.md](PROJECT.md) | 登记固定项目条件、目标负载与档位集合、当前最优基线与基线晋升历史 |
+| 裁决标准与晋升阈值 | [JUDGE.md](JUDGE.md) | 定义 `dev` / `full` 两阶段评测门禁、`promote` / `drop` 裁决规则与必填依据 |
 | 单次任务正文与结论 | [tasks/](tasks/README.md) | 按 `tasks/OPT-0001-<名称>/task.md` 建档并长期保留 |
 | 源码仓库与工作副本 | [worktrees/](worktrees/README.md) | 主克隆与 `git worktree` 副本及本地登记表 |
 | 环境定义、快照与本地环境 | [envs/](envs/README.md) | 分别落盘 `specs/`、`snapshots/`、`runtime/` 并登记 |
 | 模型权重与转换产物 | [checkpoints/](checkpoints/README.md) | 按 `<模型名>/<revision>/` 固定版本存放并登记 |
-| 评测数据集与预处理版本 | [datasets/](datasets/README.md) | 按 `<数据集>/<revision>/` 存放并保留准备记录 |
+| 评测数据集、快速子集与预处理版本 | [datasets/](datasets/README.md) | 按 `<数据集>/<revision>/` 存放全量集与固定 `dev` 快速子集并保留准备记录 |
 | 可复用运行配置 | [configs/](configs/README.md) | 按 `server/`、`benchmark/`、`profile/` 分类并登记 |
 | 独立评测客户端与评分脚本 | `benchmark-client/` | 与被测源码解耦的独立评测项目，遵循其自身项目的 `README.md` 与版本约束 |
 | 瓶颈剖析证据与分析 | [profile-results/](profile-results/README.md) | 每次采集独立目录，保留 `execution/`、`traces/` 与 `analysis.md` |
